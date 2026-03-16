@@ -28,3 +28,60 @@ Based on the sensor values, the controller adjusts the motor direction so the ro
 4. If the left sensor detects black, turn left.
 5. If the right sensor detects black, turn right.
 6. Repeat the process continuously.
+
+Arduino code
+'''cpp
+int leftSensor = 2;
+int rightSensor = 3;
+
+int IN1 = 8;
+int IN2 = 9;
+int IN3 = 10;
+int IN4 = 11;
+
+void setup() {
+
+  pinMode(leftSensor, INPUT);
+  pinMode(rightSensor, INPUT);
+
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
+
+}
+
+void loop() {
+
+  int left = digitalRead(leftSensor);
+  int right = digitalRead(rightSensor);
+
+  if(left == 0 && right == 0) {
+    digitalWrite(IN1, HIGH);
+    digitalWrite(IN2, LOW);
+    digitalWrite(IN3, HIGH);
+    digitalWrite(IN4, LOW);
+  }
+
+  else if(left == 1 && right == 0) {
+    digitalWrite(IN1, LOW);
+    digitalWrite(IN2, LOW);
+    digitalWrite(IN3, HIGH);
+    digitalWrite(IN4, LOW);
+  }
+
+  else if(left == 0 && right == 1) {
+    digitalWrite(IN1, HIGH);
+    digitalWrite(IN2, LOW);
+    digitalWrite(IN3, LOW);
+    digitalWrite(IN4, LOW);
+  }
+
+  else {
+    digitalWrite(IN1, LOW);
+    digitalWrite(IN2, LOW);
+    digitalWrite(IN3, LOW);
+    digitalWrite(IN4, LOW);
+  }
+
+}
